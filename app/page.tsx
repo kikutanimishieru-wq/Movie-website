@@ -1,17 +1,8 @@
-import React from 'react'
-import { FirstStep } from './component/Step/FirstStep'
-import { SecondStep } from './component/Step/SecondStep'
+import { getNowPlayingMovies } from "@/libs/tmdb";
+import { Stepper } from "./component/Step/Stepper";
 
+export default async function Page() {
+  const movies = await getNowPlayingMovies();
 
-
-const page = () => {
-  return (
-    <div>
-      <FirstStep />
-      <SecondStep/>
-      
-    </div>
-  )
+  return <Stepper movies={movies} />;
 }
-
-export default page

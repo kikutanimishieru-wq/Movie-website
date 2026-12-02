@@ -6,16 +6,23 @@ import { Searching } from "../FirstStepInput/Searching";
 import { MovieFeed } from "../FirstStepInput/MovieFeed";
 import { getNowPlayingMovies } from "@/libs/tmdb";
 import { error } from "console";
-export const FirstStep = async () => {
-  const movies = await getNowPlayingMovies();
 
+
+type FirstStepProps = {
+  movies: Movie[];
+  onMovieSelect: () => void;
+};
+
+export const FirstStep =  ({ movies, onMovieSelect }: FirstStepProps) => {
+
+  
   return (
     <div>
       <Header />
       <MovieCard />
-      <Searching />
+  
       <HallFilter />
-      <MovieFeed MovieFeed2={movies} />
+      <MovieFeed MovieFeed2={movies} onMovieSelect={onMovieSelect} />
     </div>
   );
 };
