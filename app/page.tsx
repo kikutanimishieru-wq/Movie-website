@@ -1,20 +1,14 @@
 import React from 'react'
+import { FirstStep } from './component/Step/FirstStep'
+import { SecondStep } from './component/Step/SecondStep'
 
-import { Header } from './component/Header'
-import { HallFilter } from './component/HallFilter'
-import { MovieCard } from './component/MovieCard'
-import { Searching } from './component/Searching'
-import { MovieFeed } from './component/MovieFeed'
+
 
 const page = () => {
   return (
     <div>
-    
-      <Header/>
-      <MovieCard />
-      < Searching />
-      <HallFilter />
-      <MovieFeed/>
+      <FirstStep />
+      <SecondStep/>
       
     </div>
   )

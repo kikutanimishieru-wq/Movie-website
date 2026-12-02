@@ -11,7 +11,7 @@ export const HallFilter = () => {
     
 
   return (
-    <div>
+    <div className="max-w-7xl mx-auto">
       <div className="flex flex-wrap gap-3">
         {hall.map((item) => (
             

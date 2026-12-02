@@ -6,10 +6,16 @@ export const ThemeChanger = () => {
   const { resolvedTheme, setTheme } = useTheme();
 
   const isDark = resolvedTheme === "dark";
+  
+  const handleThemeChange = () => 
+     setTheme(isDark ? "light" : "dark")
+  
 
   return (
     <div>
-      <button type="button" onClick={() => setTheme(isDark ? "light" : "dark")} className="size-5 shrink-0">
+      <button type="button"
+        onClick={handleThemeChange}
+        className="size-5 shrink-0">
         <MoonIcon className="hidden dark:block" />
         <SunIcon className="dark:hidden" />
       </button>
