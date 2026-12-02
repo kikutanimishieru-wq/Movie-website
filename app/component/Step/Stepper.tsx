@@ -9,23 +9,25 @@ type StepperProps = {
 };
 
 export const Stepper = ({ movies }: StepperProps) => {
-  const [step, setStep] = useState<1 | 2>(1);
+  const [selectedMovieId, setSelectedMovieId] = useState<number | null>(null);
 
-  if (step === 1) {
+  const selectedMovie = movies.find((movie) => movie.id === selectedMovieId);
+
+  if (!selectedMovie) {
     return (
       <FirstStep
         movies={movies}
-        onMovieSelect={() => setStep(2)}
+        onMovieSelect={setSelectedMovieId}
       />
     );
   }
 
   return (
     <div>
-      <button type="button" onClick={() => setStep(1)}>
+      <button type="button" onClick={() => setSelectedMovieId(null)}>
         Back
       </button>
-      <SecondStep />
+      <SecondStep movie={selectedMovie} />
     </div>
   );
 };
