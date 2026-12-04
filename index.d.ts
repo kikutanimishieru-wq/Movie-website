@@ -7,6 +7,12 @@ type Hall = {
 };
 
 type Movie = {
+  time: ReactNode;
+  length: any;
+  include(searchTerm: string): unknown;
+  hall: ReactNode;
+  vote_average: ReactNode;
+  GenreMatch: any;
   adult: false;
   backdrop_path: string;
   genre_ids: [];

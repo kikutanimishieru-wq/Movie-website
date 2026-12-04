@@ -1,8 +1,11 @@
-import { getNowPlayingMovies } from "@/libs/tmdb";
-import { Stepper } from "./component/Step/Stepper";
+import { getNowPlayingMovies, getMovieDetails  } from "@/libs/tmdb";
+import { MainPage } from "@/app/_components/Step/MainPage";
 
 export default async function Page() {
   const movies = await getNowPlayingMovies();
 
-  return <Stepper movies={movies} />;
+  console.log(movies);
+
+
+  return <MainPage movies={movies} />;
 }
