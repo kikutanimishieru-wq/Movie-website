@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Star } from "lucide-react";
 import { getMovieDetails, getNowPlayingMovies } from "@/libs/tmdb";
+import { ScreenSeat } from "@/app/_components/Seats/ScreenSeat";
+import {BookingPanel} from "@/app/_components/MovieDetailPage/BookingPanel"
 
 export const generateStaticParams = async () => {
   const movies = await getNowPlayingMovies();
@@ -15,6 +17,11 @@ const MovieDetailPage = async ({ params }: PageProps<"/movies/[id]">) => {
   const { id } = await params;
 
   const foundMovie = await getMovieDetails(Number(id));
+  
+  const catalogMovie= await getBookableMovie(id)
+  const movie = await getMovie(catalogMovie.id)
+
+
 
   if (!foundMovie) {
     notFound;
@@ -45,14 +52,27 @@ const MovieDetailPage = async ({ params }: PageProps<"/movies/[id]">) => {
             <span className="mx-3 mt-auto text-xs text-[#A1A1A1]">Daily · 10:00</span>
 
           </div>
+
+  
        
       
         </div>
        
       </div>
         
-        <DateAndLocation />
-        <SeatAndHall />
+      <DateAndLocation />
+      <SeatAndHall />
+      <BookingPanel
+        key={catalogMovie.id}
+        movieId={catalogMovie.id}
+        title={catalogMovie.title}
+        poster={catalogMovie.poster_path}
+        hall={catalogMovie.hall}
+        dailyTime= {catalogMovie.time}
+      
+      
+      />
+      <ScreenSeat/>
     </div>
 
   );

@@ -1,7 +1,11 @@
 "use client";
 import React, { useState } from "react";
 
-const date = ["Dec 1", "Dec 2", "Dec 3", "Dec 4", "Dec 5"];
+import { addDays, format } from 'date-fns'
+
+const today = new Date(2026, 11, 7);
+
+const dates= Array.from({length:7}, (_, index)=> addDays(today,index))
 
 export const DateAndLocation = () => {
 
@@ -20,11 +24,21 @@ export const DateAndLocation = () => {
       </div>
 
       <div className="flex flex-wrap gap-3">
-        {date.map((item) => (
-          <button type="button" id={item} key={item} className={`rounded-full border px-4 py-2  ? "bg-black text-white" : "bg-white text-black"}`}>
-            {item}
-          </button>
-        ))}
+        
+          {dates.map((date) => (
+        <button
+          key={format(date, "yyyy-MM-dd")}
+          type="button"
+          className="rounded-full border px-4 py-2 flex flex-col"
+        >
+              <span>{format(date, "MMM dd")}</span>
+              <span>{format(date, "EEE")}</span>
+        </button>
+          ))}
+        
+
+      <button></button>
+
       </div>
     </div>
   );
