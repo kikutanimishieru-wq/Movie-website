@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 
 import { addDays, format } from 'date-fns'
+import { Button } from "@/components/ui/button";
 
 const today = new Date(2026, 11, 7);
 
@@ -24,20 +25,19 @@ export const DateAndLocation = () => {
       </div>
 
       <div className="flex flex-wrap gap-3">
-        
-          {dates.map((date) => (
-        <button
-          key={format(date, "yyyy-MM-dd")}
+           {dates.map((date) => (
+       
+        <Button
+           key={format(date, "yyyy-MM-dd")}
           type="button"
-          className="rounded-full border px-4 py-2 flex flex-col"
+          className="rounded-full border px-4 py-2 flex flex-col w-20 h-15"
         >
               <span>{format(date, "MMM dd")}</span>
               <span>{format(date, "EEE")}</span>
-        </button>
-          ))}
-        
+        </Button>
+          ))}        
 
-      <button></button>
+   
 
       </div>
     </div>
