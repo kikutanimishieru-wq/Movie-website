@@ -31,6 +31,8 @@ export const MovieBannerCard = ({ movie }: MoviesProps) => {
       <span className="mx-3 mb-3 mt-1 text-xs">{GenreMatch.join(" ")}</span>
         
       <span className="mx-3 mt-auto text-xs text-[#A1A1A1]">Daily · {movie.time }</span>
+    
+      
     </div>
   </Link>
   );

@@ -7,11 +7,17 @@ import { Star } from "lucide-react";
 import { getMovieDetails, getNowPlayingMovies } from "@/libs/tmdb";
 import { ScreenSeat } from "@/app/_components/Seats/ScreenSeat";
 import { BookingPanel } from "@/app/_components/MovieDetailPage/BookingPanel";
-import { Button } from "@base-ui/react";
+import WatchTrailer from "./WatchTrailer";
+import { time } from "console";
+
+
+
 
 
 export const generateStaticParams = async () => {
   const movies = await getNowPlayingMovies();
+
+  console.log(movies)
   return movies.map((movie) => ({ id: movie.id.toString() }));
 };
 
@@ -24,7 +30,13 @@ const MovieDetailPage = async ({ params }: PageProps<"/movies/[id]">) => {
     notFound;
   }
 
- 
+  const video = foundMovie.videos.results.find((video: { site: string; type: string; }) => video.site === "YouTube" && video.type === "Trailer")
+  
+
+  const movies = await getNowPlayingMovies();
+    
+  const scheduledMovie= movies.find(movie=>movie.id === foundMovie.id)
+  
 
 
   return (
@@ -56,17 +68,17 @@ const MovieDetailPage = async ({ params }: PageProps<"/movies/[id]">) => {
               .join(" · ")}
           </span>
 
-        <Button className="w-30 h-10 bg-white/5 text-white  rounded-lg">Watch trailer</Button>ç
-
-          <iframe className="aspect-video w-full rounded-lg" src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(foundMovie.videos.results[1].key)}`} title={`${foundMovie.title} trailer`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-          <span className="mx-3 mt-auto text-xs text-[#A1A1A1]">Daily · 10:00</span>
+          <span>      
+            {video && <WatchTrailer title={foundMovie.title} VideoId={video.key} />}
+          </span>
+          
         </div>
       </div>
 
-      <DateAndLocation />
-      <SeatAndHall />
-      <BookingPanel />
-      <ScreenSeat />
+    
+     
+      <BookingPanel time= {scheduledMovie?.time}/>
+     
     </div>
   );
 };
