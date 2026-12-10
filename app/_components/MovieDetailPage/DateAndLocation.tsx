@@ -45,7 +45,7 @@ export const DateAndLocation = ({ time, onDateSelect, onTimeSelect, hasStarted, 
     
           className="rounded-full border px-4 py-2 flex flex-col w-20 h-15"
                
-            onClick={()=>{onDateSelect (format(date, "yyyy-MM-dd"))}}
+            onClick={()=>{onDateSelect (format(date, "EEE, LLL, dd"))}}
         >
               <span>{format(date, "MMM dd")}</span>
               <span>{format(date, "EEE")}</span>

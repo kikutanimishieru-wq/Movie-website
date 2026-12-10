@@ -9,16 +9,28 @@ type Hall = {
 type Movie = {
   time: ReactNode;
   length: any;
-  include(searchTerm: string): unknown;
   hall: ReactNode;
   vote_average: ReactNode;
-  GenreMatch: any;
   adult: false;
   backdrop_path: string;
   genre_ids: [];
   id: number;
   title: string;
-
+  credits: {
+    cast: {
+      name:string
+    }[];
+  };
+  runtime: number;
+  genres: {
+      name:string
+  }[];
+  videos:{
+    results: {
+      site: string;
+      type: string
+    }[]
+  };
   overview: string;
   poster_path: string;
   release_date: string;

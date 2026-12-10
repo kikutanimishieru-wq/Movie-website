@@ -36,7 +36,7 @@ export const HALLS = {
   },
 } satisfies Record<string, Hall>;
 
-type HallId = keyof typeof HALLS;
+export type HallId = keyof typeof HALLS;
 
 export const hallIds = Object.keys(HALLS) as HallId[];
 
@@ -64,4 +64,7 @@ export const GENRES: Record<number, string> = {
   99: "Documentary",
   10770: "TV Movie",
 };
+
+export const price = 20000
+export const vipPrice= 40000
  

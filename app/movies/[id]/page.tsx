@@ -1,23 +1,13 @@
-import { DateAndLocation } from "@/app/_components/MovieDetailPage/DateAndLocation";
-import { SeatAndHall } from "@/app/_components/MovieDetailPage/SeatAndHall";
-import { GENRES } from "@/app/_constant/hall";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Star } from "lucide-react";
 import { getMovieDetails, getNowPlayingMovies } from "@/libs/tmdb";
-import { ScreenSeat } from "@/app/_components/Seats/ScreenSeat";
 import { BookingPanel } from "@/app/_components/MovieDetailPage/BookingPanel";
 import WatchTrailer from "./WatchTrailer";
-import { time } from "console";
-
-
-
-
 
 export const generateStaticParams = async () => {
   const movies = await getNowPlayingMovies();
 
-  console.log(movies)
   return movies.map((movie) => ({ id: movie.id.toString() }));
 };
 
@@ -26,18 +16,15 @@ const MovieDetailPage = async ({ params }: PageProps<"/movies/[id]">) => {
 
   const foundMovie = await getMovieDetails(Number(id));
 
-  if (!foundMovie) {
-    notFound;
-  }
-
-  const video = foundMovie.videos.results.find((video: { site: string; type: string; }) => video.site === "YouTube" && video.type === "Trailer")
-  
-
   const movies = await getNowPlayingMovies();
-    
-  const scheduledMovie= movies.find(movie=>movie.id === foundMovie.id)
-  
+  const scheduledMovie = movies.find((movie) => movie.id === Number(id));
 
+  if (!foundMovie || !scheduledMovie) {
+    notFound();
+  }
+  console.log(foundMovie);
+
+  const video = foundMovie.videos.results.find((video: { site: string; type: string }) => video.site === "YouTube" && video.type === "Trailer");
 
   return (
     <div>
@@ -47,7 +34,7 @@ const MovieDetailPage = async ({ params }: PageProps<"/movies/[id]">) => {
         </div>
 
         <div className="flex flex-col mt-10 ml-3">
-          <Badge className="bg-[#171717] text-white flex items-center justify-center ">{`Hall ${foundMovie.hall}`}</Badge>
+          <Badge className="bg-[#171717] text-white flex items-center justify-center ">{`Hall ${scheduledMovie.hall}`}</Badge>
 
           <span className=" mt-4 text-4xl font-semibold">{foundMovie.title}</span>
 
@@ -68,17 +55,11 @@ const MovieDetailPage = async ({ params }: PageProps<"/movies/[id]">) => {
               .join(" · ")}
           </span>
 
-          <span>      
-            {video && <WatchTrailer title={foundMovie.title} VideoId={video.key} />}
-          </span>
-          
+          <span>{video && <WatchTrailer title={foundMovie.title} VideoId={video.key} />}</span>
         </div>
       </div>
 
-    
-     
-      <BookingPanel time= {scheduledMovie?.time}/>
-     
+      <BookingPanel time={scheduledMovie?.time} hall={scheduledMovie?.hall} />
     </div>
   );
 };

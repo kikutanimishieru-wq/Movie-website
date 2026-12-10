@@ -3,12 +3,17 @@
 import { useState } from "react"
 import { ScreenSeat } from "../Seats/ScreenSeat"
 import { DateAndLocation } from "./DateAndLocation"
-
+import { SelectionSeats } from "./SelectionSeats"
+import { SeatAndHall } from "./SeatAndHall"
+import { SeatAndHallHeading } from "./SeatAndHallHeading"
+import { price, vipPrice } from "@/app/_constant/hall"
+import { HALLS, HallId } from "@/app/_constant/hall"
 
 type BookingPanelProps = {
   time?: string
+  hall?: HallId
 }
-export const BookingPanel = ({time}: BookingPanelProps) => {
+export const BookingPanel = ({time, hall}: BookingPanelProps) => {
 
   const [selectedDate, setSelectedDate] = useState("")
   
@@ -30,7 +35,42 @@ export const BookingPanel = ({time}: BookingPanelProps) => {
     const showStart = new Date (`${selectedDate}T${time}:00+08:00`)
     hasStarted= Date.now() >= showStart.getTime()
   }
- 
+
+  const [selectedSeat, setSelectedSeat] = useState<string[]>([])
+
+  const onSelectSeat = (seatId:string) => {
+
+    setSelectedSeat((previousSeat) => {
+      
+    
+     const result= previousSeat.includes(seatId)
+      
+      if (result === true) {
+        return previousSeat.filter((seat) => seat !== seatId)
+      }
+        
+       return [...previousSeat, seatId]
+    })
+  }
+
+  const hallConfig = hall ? HALLS[hall] : undefined;
+  
+  let totalPrice = 0;
+
+  if (hallConfig) {
+    totalPrice = selectedSeat.reduce((sum, seatId) => {
+      const rowlabel = seatId[0]
+      const isVip = hallConfig.vipRows.includes(rowlabel)
+      const seatPrice = isVip ? vipPrice : price
+    
+    
+      return sum + seatPrice
+      
+      
+    }, 0)
+
+  
+  }
 
     
   return (
@@ -47,8 +87,35 @@ export const BookingPanel = ({time}: BookingPanelProps) => {
     
       
       />
-      {selectedDate && selectedTime&& !hasStarted&& < ScreenSeat />}
+      <SeatAndHallHeading hall={hall} />
+
+      { !selectedTime&&  < SeatAndHall />}
+      
+
+      <div className="flex justify-between">
+        {selectedDate && selectedTime && !hasStarted && < ScreenSeat
+          hall={hall}
+          selectedSeat={selectedSeat}
+          onSelectSeat={onSelectSeat}
+        
+        />}
+       
+         <SelectionSeats
+          time={time}
+          hall={hall}
+          selectedDate={selectedDate}
+          selectedSeat={selectedSeat}
+
+          totalPrice={totalPrice}
+
           
+          
+        
+        
+        
+        />
+      </div>
+    
     </div>
   )
 }
