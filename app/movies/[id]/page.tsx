@@ -4,6 +4,7 @@ import { Star } from "lucide-react";
 import { getMovieDetails, getNowPlayingMovies } from "@/libs/tmdb";
 import { BookingPanel } from "@/app/_components/MovieDetailPage/BookingPanel";
 import WatchTrailer from "./WatchTrailer";
+import { Form } from "@/app/_components/MovieDetailPage/FormSection";
 
 export const generateStaticParams = async () => {
   const movies = await getNowPlayingMovies();
@@ -60,6 +61,7 @@ const MovieDetailPage = async ({ params }: PageProps<"/movies/[id]">) => {
       </div>
 
       <BookingPanel time={scheduledMovie?.time} hall={scheduledMovie?.hall} />
+    
     </div>
   );
 };

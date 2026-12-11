@@ -10,9 +10,10 @@ type SelectionSeatsProps = {
   selectedDate: string
   selectedSeat: string
   totalPrice: number
+   selectedSeatPrice: {}
 }
 
-export const SelectionSeats = ({time, hall, selectedDate, selectedSeat, totalPrice}: SelectionSeatsProps) => {
+export const SelectionSeats = ({time, hall, selectedDate, selectedSeat, totalPrice,  selectedSeatPrice}: SelectionSeatsProps) => {
   return (
     <div>
       
@@ -28,7 +29,13 @@ export const SelectionSeats = ({time, hall, selectedDate, selectedSeat, totalPri
             
           
           <Button className="text-white">
-            {selectedSeat}
+            {selectedSeatPrice.map((seat) => (
+              return
+              key = { seat }
+              {seat} {SeatPriceRow}
+
+
+            ))}
           </Button>
           <p className='text-sm text-white'>Your perfect seats are waiting</p>
 

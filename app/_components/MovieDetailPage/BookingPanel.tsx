@@ -8,6 +8,7 @@ import { SeatAndHall } from "./SeatAndHall"
 import { SeatAndHallHeading } from "./SeatAndHallHeading"
 import { price, vipPrice } from "@/app/_constant/hall"
 import { HALLS, HallId } from "@/app/_constant/hall"
+import { FormSection } from "./FormSection"
 
 type BookingPanelProps = {
   time?: string
@@ -52,10 +53,13 @@ export const BookingPanel = ({time, hall}: BookingPanelProps) => {
        return [...previousSeat, seatId]
     })
   }
+ 
 
+ 
   const hallConfig = hall ? HALLS[hall] : undefined;
   
   let totalPrice = 0;
+
 
   if (hallConfig) {
     totalPrice = selectedSeat.reduce((sum, seatId) => {
@@ -66,11 +70,21 @@ export const BookingPanel = ({time, hall}: BookingPanelProps) => {
     
       return sum + seatPrice
       
-      
     }, 0)
 
   
   }
+
+  const selectedSeatPrice =
+    hallConfig ? selectedSeat.map((seat)=> { 
+   
+    const isViprow =  hallConfig.vipRows.includes(seat[0])
+   
+    const SeatPriceRow = isViprow ? vipPrice : price
+    return {seat, SeatPriceRow}
+   
+ }): []
+
 
     
   return (
@@ -107,13 +121,24 @@ export const BookingPanel = ({time, hall}: BookingPanelProps) => {
           selectedSeat={selectedSeat}
 
           totalPrice={totalPrice}
+          selectedSeatPrice= {selectedSeatPrice}
 
           
-          
-        
         
         
         />
+
+        {/* <FormSection
+          time={time}
+          hall={hall}
+          selectedDate={selectedDate}
+          selectedSeat={selectedSeat}
+
+          totalPrice={totalPrice}
+
+        
+        /> */}
+        
       </div>
     
     </div>
