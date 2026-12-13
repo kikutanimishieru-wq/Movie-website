@@ -12,9 +12,10 @@ export default function Layout({ children }: PropsWithChildren) {
   return (
     <html suppressHydrationWarning className={cn("font-sans", geist.variable)}>
       <body>
-        <Header />
-        <ThemeProvider attribute="class" defaultTheme="dark">
-          {children}
+   
+       <ThemeProvider attribute="class" defaultTheme="dark">
+        <Header /> 
+        {children}
         </ThemeProvider>
       </body>
     </html>

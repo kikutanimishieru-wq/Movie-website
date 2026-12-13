@@ -16,15 +16,15 @@ export const MainPage = ({ movies }: MainPageProps) => {
 
   const SearchMovie = searchTerm.trim().toLowerCase();
 
-  const filteredMovies = movies.filter((movie) => {
+  const filteredMovies = movies?.filter((movie) => {
     return (filter === "All Hall" || `Hall ${movie.hall}` === filter) && movie.title.toLowerCase().includes(SearchMovie);
   });
 
-  const movieCount = filteredMovies.length;
+  const movieCount = filteredMovies?.length;
 
   return (
     <div>
-      <MovieHero movie={movies[0]} />
+      {movies[0] && <MovieHero movie={movies[0]} />}
       <Searching value={searchTerm} onSearchChange={setSearchTerm} MovieCount= {movieCount} />
       <HallFilter onCategoryChange={setFilter} selectedCategory={filter} />
       

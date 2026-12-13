@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
-import { Star } from "lucide-react";
+import { Clock, Play, Star } from "lucide-react";
 import { getMovieDetails, getNowPlayingMovies } from "@/libs/tmdb";
 import { BookingPanel } from "@/app/_components/MovieDetailPage/BookingPanel";
 import WatchTrailer from "./WatchTrailer";
-import { Form } from "@/app/_components/MovieDetailPage/FormSection";
 
 export const generateStaticParams = async () => {
   const movies = await getNowPlayingMovies();
@@ -15,17 +14,19 @@ export const generateStaticParams = async () => {
 const MovieDetailPage = async ({ params }: PageProps<"/movies/[id]">) => {
   const { id } = await params;
 
-  const foundMovie = await getMovieDetails(Number(id));
-
   const movies = await getNowPlayingMovies();
   const scheduledMovie = movies.find((movie) => movie.id === Number(id));
 
-  if (!foundMovie || !scheduledMovie) {
+  if (!scheduledMovie) {
     notFound();
   }
-  console.log(foundMovie);
 
-  const video = foundMovie.videos.results.find((video: { site: string; type: string }) => video.site === "YouTube" && video.type === "Trailer");
+  const foundMovie = await getMovieDetails(scheduledMovie.id);
+  if (!foundMovie) {
+    notFound();
+  }
+
+  const video = foundMovie.videos?.results.find((video) => video.site === "YouTube" && video.type === "Trailer");
 
   return (
     <div>
@@ -35,33 +36,60 @@ const MovieDetailPage = async ({ params }: PageProps<"/movies/[id]">) => {
         </div>
 
         <div className="flex flex-col mt-10 ml-3">
-          <Badge className="bg-[#171717] text-white flex items-center justify-center ">{`Hall ${scheduledMovie.hall}`}</Badge>
+          <Badge className="bg-[#171717] text-white flex items-center justify-center h-5 w-fit
+          ">{`Hall ${scheduledMovie.hall}`}</Badge>
 
           <span className=" mt-4 text-4xl font-semibold">{foundMovie.title}</span>
+          
+          <div className="flex gap-3 items-center mt-5">
+            <Star className="w-3.5 h-3.5" />
+            <h2 className="font-semibold text-white text-xs">{foundMovie.vote_average}</h2>
+            <span className="">|</span>
+            <Clock className="w-3.5 h-3.5"/>
 
-          <div className="flex gap-2 items-center ">
-            <Star className="text-sm" />
-            <h2 className="font-semibold text-white">{foundMovie.vote_average}</h2>
-            <span className="mx-3 mb-3 mt-1 text-xs">{foundMovie.time}</span>
-            <span>{foundMovie.runtime}</span>
-            <span>{foundMovie.genres.map(({ name }) => name).join("·")}</span>
+            <span className="font-semibold text-white text-xs">{foundMovie.runtime} {`min`}</span>
+            <span className="">|</span>
+            <span className="font-semibold text-white text-xs">{foundMovie.genres.map(({ name }) => name).join("·")}</span>
           </div>
 
-          <span>{foundMovie.overview}</span>
+          <span className="mt-5 text-sm">{foundMovie.overview}</span>
 
-          <span>
-            {foundMovie.credits.cast
-              .splice(0, 5)
+          <p className="mt-4 text-xs">
+           <span className="font-semibold">{`Starring`} </span>
+
+
+
+           <span>
+                 {foundMovie.credits.cast
+              .slice(0, 5)
               .map(({ name }) => name)
               .join(" · ")}
-          </span>
+            </span> 
+            
+            
+       
+          </p>
 
-          <span>{video && <WatchTrailer title={foundMovie.title} VideoId={video.key} />}</span>
+          <p className="mt-5 flex shrink-0 items-center rounded-lg">
+            
+            <span>
+              <Play/>
+            </span>
+            
+            
+            <span>
+            {video && <WatchTrailer title={foundMovie.title} VideoId={video.key} />}
+
+            </span>
+            
+           
+            
+            
+            </p>
         </div>
       </div>
 
-      <BookingPanel time={scheduledMovie?.time} hall={scheduledMovie?.hall} />
-    
+      <BookingPanel time={scheduledMovie.time} hall={scheduledMovie.hall} />
     </div>
   );
 };

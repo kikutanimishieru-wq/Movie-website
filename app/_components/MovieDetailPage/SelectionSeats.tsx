@@ -5,12 +5,12 @@ import { HallId } from '@/app/_constant/hall'
 
 
 type SelectionSeatsProps = {
-  time: string
-  hall: HallId
+  time?: string
+  hall?: HallId
   selectedDate: string
-  selectedSeat: string
+  selectedSeat: string[]
   totalPrice: number
-   selectedSeatPrice: {}
+  selectedSeatPrice: { seat: string; SeatPriceRow: number }[]
 }
 
 export const SelectionSeats = ({time, hall, selectedDate, selectedSeat, totalPrice,  selectedSeatPrice}: SelectionSeatsProps) => {
@@ -28,15 +28,11 @@ export const SelectionSeats = ({time, hall, selectedDate, selectedSeat, totalPri
           <p className='text-sm text-white'>{selectedDate} · {time}  · {`Hall`} {hall}</p>
             
           
-          <Button className="text-white">
-            {selectedSeatPrice.map((seat) => (
-              return
-              key = { seat }
-              {seat} {SeatPriceRow}
-
-
+          <ul className="text-white">
+            {selectedSeatPrice.map(({ seat, SeatPriceRow }) => (
+              <li key={seat}>{seat} · {SeatPriceRow}</li>
             ))}
-          </Button>
+          </ul>
           <p className='text-sm text-white'>Your perfect seats are waiting</p>
 
           

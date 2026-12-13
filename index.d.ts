@@ -7,13 +7,12 @@ type Hall = {
 };
 
 type Movie = {
-  time: ReactNode;
-  length: any;
-  hall: ReactNode;
-  vote_average: ReactNode;
-  adult: false;
+  time?: string;
+  hall?: import("@/app/_constant/hall").HallId;
+  vote_average: number;
+  adult: boolean;
   backdrop_path: string;
-  genre_ids: [];
+  genre_ids: number[];
   id: number;
   title: string;
   credits: {
@@ -27,6 +26,7 @@ type Movie = {
   }[];
   videos:{
     results: {
+      key: string;
       site: string;
       type: string
     }[]

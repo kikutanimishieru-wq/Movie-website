@@ -1,10 +1,8 @@
-import { getNowPlayingMovies, getMovieDetails  } from "@/libs/tmdb";
+import { getNowPlayingMovies} from "@/libs/tmdb";
 import { MainPage } from "@/app/_components/Step/MainPage";
 
 export default async function Page() {
   const movies = await getNowPlayingMovies();
-
-
 
   return <MainPage movies={movies} />;
 }

@@ -8,33 +8,34 @@ import { SeatAndHall } from "./SeatAndHall"
 import { SeatAndHallHeading } from "./SeatAndHallHeading"
 import { price, vipPrice } from "@/app/_constant/hall"
 import { HALLS, HallId } from "@/app/_constant/hall"
-import { FormSection } from "./FormSection"
 
 type BookingPanelProps = {
   time?: string
   hall?: HallId
 }
+const showHasStarted = (date: string, time: string) =>
+  Date.now() >= new Date(`${date}T${time}:00+08:00`).getTime()
+
 export const BookingPanel = ({time, hall}: BookingPanelProps) => {
 
   const [selectedDate, setSelectedDate] = useState("")
+  const [hasStarted, setHasStarted] = useState(false)
   
   const onDateSelect = (date:string) => {
     setSelectedDate(date)
     setSelectedTime("")
+    setSelectedSeat([])
+    setHasStarted(time ? showHasStarted(date, time) : false)
   }
   const [selectedTime, setSelectedTime] = useState("")
   
     
   const onTimeSelect = (time:string) => {
+    if (showHasStarted(selectedDate, time)) {
+      setHasStarted(true)
+      return
+    }
     setSelectedTime(time)
-  }
-
- let hasStarted = false
-  
-  if (selectedDate && time) {
-  
-    const showStart = new Date (`${selectedDate}T${time}:00+08:00`)
-    hasStarted= Date.now() >= showStart.getTime()
   }
 
   const [selectedSeat, setSelectedSeat] = useState<string[]>([])
@@ -88,8 +89,8 @@ export const BookingPanel = ({time, hall}: BookingPanelProps) => {
 
     
   return (
-      <div>
-      <DateAndLocation
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+      <DateAndLocation 
         time={time}
         selectedDate={selectedDate}
 
@@ -101,13 +102,13 @@ export const BookingPanel = ({time, hall}: BookingPanelProps) => {
     
       
       />
-      <SeatAndHallHeading hall={hall} />
+      {hall && <SeatAndHallHeading hall={hall} />}
 
       { !selectedTime&&  < SeatAndHall />}
       
 
       <div className="flex justify-between">
-        {selectedDate && selectedTime && !hasStarted && < ScreenSeat
+        {hall && selectedDate && selectedTime && !hasStarted && <ScreenSeat
           hall={hall}
           selectedSeat={selectedSeat}
           onSelectSeat={onSelectSeat}

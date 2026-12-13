@@ -1,5 +1,4 @@
 "use client";
-import React, { useState } from "react";
 
 import { addDays, format } from 'date-fns'
 import { Button } from "@/components/ui/button";
@@ -14,7 +13,7 @@ type DateAndLocationProps = {
     
 }
 
-const today = new Date(2026, 11, 7);
+const today = new Date();
 
 const dates= Array.from({length:7}, (_, index)=> addDays(today,index))
 
@@ -25,8 +24,8 @@ export const DateAndLocation = ({ time, onDateSelect, onTimeSelect, hasStarted, 
   return (
     <div className="max-w-7xl mx-auto">
           <div className="flex justify-between">
-              <div className="flex gap-3.5">
-                   <div className="h-8 w-8 rounded-full text-xs bg-primary/10 flex justify-center items-center">01</div>
+              <div className="flex gap-3.5 mb-6">
+                   <div className="h-8 w-8 rounded-full text-xs bg-primary/10 flex justify-center items-center ">01</div>
                     <p className="text-xl font-semibold">Pick your Moment</p>
               </div>
        
@@ -36,23 +35,27 @@ export const DateAndLocation = ({ time, onDateSelect, onTimeSelect, hasStarted, 
 
       </div>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="mb-5 flex gap-2 overflow-x-auto pb-2">
            {dates.map((date) => (
        
         <Button
           key={format(date, "yyyy-MM-dd")}
           type="button"
     
-          className="rounded-full border px-4 py-2 flex flex-col w-20 h-15"
+          className="rounded-xl border px-4 py-2 flex flex-col min-w-24 h-16"
                
-            onClick={()=>{onDateSelect (format(date, "EEE, LLL, dd"))}}
+            onClick={()=>{onDateSelect (format(date, "yyyy-MM-dd"))}}
         >
-              <span>{format(date, "MMM dd")}</span>
+              <span className='text-xs'>{format(date, "MMM dd")}</span>
               <span>{format(date, "EEE")}</span>
         </Button>
           ))}        
 
-        {selectedDate&&time && <Button 
+
+      </div>
+
+        {selectedDate&&time && 
+        <Button 
           
           disabled={hasStarted}
           onClick={() => { onTimeSelect(time) }}>
@@ -61,7 +64,6 @@ export const DateAndLocation = ({ time, onDateSelect, onTimeSelect, hasStarted, 
            {time}
         </Button>}
 
-      </div>
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import React from 'react'
 
-export const local-storage = () => {
+export const LocalStorage = () => {
   return (
     <div>local-storage</div>
   )
