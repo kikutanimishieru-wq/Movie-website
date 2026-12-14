@@ -103,6 +103,8 @@ export const BookingPanel = ({time, hall, title, movieId}: BookingPanelProps) =>
         }
       }
 
+  
+
 
 
     

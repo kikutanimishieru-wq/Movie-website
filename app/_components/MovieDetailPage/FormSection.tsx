@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import React, { useState } from "react";
 import { bookingSchema } from "@/lib/bookingSchema";
+import { RegistrationPayLoad } from "@/app/_constant/hall";
+import { saveValue } from "@/lib/cloud-storage";
+import { useRouter } from "next/navigation";
 
 type SelectionSeatsProps = {
   time: string;
@@ -21,12 +24,38 @@ export const FormSection = ({ time, hall, selectedDate, selectedSeat, totalPrice
   const [phoneNumber, setPhoneNumber] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const router= useRouter()
+
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const result = bookingSchema.safeParse({ fullName, phoneNumber });
 
-    console.log(result);
+    if (!result.success) {
+      setError(result.error.issues[0]?.message ?? "Invalid booking details");
+      return;
+    }
+
+    setError("");
+  
+
+    const values: RegistrationPayLoad = { movieId, title, selectedDate, time, hall, selectedSeat, totalPrice, ...result.data };
+    setIsLoading(true)
+
+    try {
+     const bookingId= await saveValue(values)
+    
+     router.push(`/ticket/${bookingId}`, {
+      scroll: true,
+     })
+    }
+    catch {
+      console.error(error);
+      setError("Failed to save booking. Please try again.")
+    }
+    finally{
+      setIsLoading(false)
+    }
   };
 
   return (
@@ -61,7 +90,14 @@ export const FormSection = ({ time, hall, selectedDate, selectedSeat, totalPrice
             <Input className="w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 " value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} placeholder="99112233"></Input>
           </div>
 
-          <Button type="submit">Confirm booking</Button>
+          {error&&(
+          <p className="text-sm text-red-500">
+            {error}
+          </p>
+          )}
+          <Button type="submit"
+          disabled={isLoading}>
+            {isLoading? "Booking..." :"Confirm booking" }</Button>
         </form>
 
         <p className="text-center text-xs text-muted-foreground">Keep your ticket link private. Your QR code is your entry pass.</p>

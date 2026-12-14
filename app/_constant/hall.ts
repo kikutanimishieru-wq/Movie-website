@@ -72,7 +72,7 @@ export const vipPrice = 40000
 export type RegistrationPayLoad = {
   fullName: string;
   phoneNumber: string;
-  movieTitle: string;
+  title: string;
   selectedDate: string;
   time: string;
   hall: HallId;
