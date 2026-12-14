@@ -66,5 +66,16 @@ export const GENRES: Record<number, string> = {
 };
 
 export const price = 20000
-export const vipPrice= 40000
- 
+export const vipPrice = 40000
+
+
+export type RegistrationPayLoad = {
+  fullName: string;
+  phoneNumber: string;
+  movieTitle: string;
+  selectedDate: string;
+  time: string;
+  hall: HallId;
+  selectedSeat: string[];
+  totalPrice: number;
+};

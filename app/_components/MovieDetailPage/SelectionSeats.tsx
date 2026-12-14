@@ -4,6 +4,7 @@ import { ArmchairIcon } from 'lucide-react'
 import { HallId } from '@/app/_constant/hall'
 
 
+
 type SelectionSeatsProps = {
   time?: string
   hall?: HallId
@@ -11,9 +12,15 @@ type SelectionSeatsProps = {
   selectedSeat: string[]
   totalPrice: number
   selectedSeatPrice: { seat: string; SeatPriceRow: number }[]
+  onContinue:()=> void
 }
 
-export const SelectionSeats = ({time, hall, selectedDate, selectedSeat, totalPrice,  selectedSeatPrice}: SelectionSeatsProps) => {
+
+
+export const SelectionSeats = ({time, hall, selectedDate, selectedSeat, totalPrice,  selectedSeatPrice,   onContinue}: SelectionSeatsProps) => {
+ 
+  
+  
   return (
     <div>
       
@@ -45,9 +52,16 @@ export const SelectionSeats = ({time, hall, selectedDate, selectedSeat, totalPri
         
          
           
-            <Button className="h-12 w-full bg-primary rounded-xl"> Continue
+        <Button
+          onClick={onContinue}
+          className="h-12 w-full bg-primary rounded-xl"
+        >
+          Continue
+        </Button>
+    
+  
 
-            </Button>
+            
             <p className='text-sm text-white'>Seats are reserved when you confirm your booking</p>
         </div>
 

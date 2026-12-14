@@ -8,15 +8,17 @@ import { SeatAndHall } from "./SeatAndHall"
 import { SeatAndHallHeading } from "./SeatAndHallHeading"
 import { price, vipPrice } from "@/app/_constant/hall"
 import { HALLS, HallId } from "@/app/_constant/hall"
+import { FormSection } from "./FormSection"
 
 type BookingPanelProps = {
   time?: string
   hall?: HallId
+  title: string
 }
 const showHasStarted = (date: string, time: string) =>
   Date.now() >= new Date(`${date}T${time}:00+08:00`).getTime()
 
-export const BookingPanel = ({time, hall}: BookingPanelProps) => {
+export const BookingPanel = ({time, hall, title}: BookingPanelProps) => {
 
   const [selectedDate, setSelectedDate] = useState("")
   const [hasStarted, setHasStarted] = useState(false)
@@ -84,63 +86,104 @@ export const BookingPanel = ({time, hall}: BookingPanelProps) => {
     const SeatPriceRow = isViprow ? vipPrice : price
     return {seat, SeatPriceRow}
    
- }): []
+    }) : []
+  
+  
+
+  const [step, setStep] = useState<1|2|3>(1)
+  
+      const handleContinue = () => {
+        if (step === 1) {
+        setStep(2)
+        }
+        else if (step === 2) {
+          setStep(3)
+        }
+      }
+
 
 
     
   return (
       <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-      <DateAndLocation 
-        time={time}
-        selectedDate={selectedDate}
-
-
-        onDateSelect={onDateSelect}
-        onTimeSelect={onTimeSelect}
-        
-        hasStarted= {hasStarted}
-    
       
-      />
-      {hall && <SeatAndHallHeading hall={hall} />}
+      
+      {step === 1 && (
+        <div>
+              <DateAndLocation 
+                  time={time}
+                  selectedDate={selectedDate}
 
-      { !selectedTime&&  < SeatAndHall />}
+
+                  onDateSelect={onDateSelect}
+                  onTimeSelect={onTimeSelect}
+                  
+                  hasStarted= {hasStarted}
+              
+                
+                />
+          {hall && <SeatAndHallHeading hall={hall} />}
+          
+
+
+              <div className="flex justify-between">
+                  {hall && selectedDate && selectedTime && !hasStarted && <ScreenSeat
+                  hall={hall}
+                  selectedSeat={selectedSeat}
+                  onSelectSeat={onSelectSeat}
+              />}
+             </div>
+          
+                <div className="flex">
+              {!selectedTime && < SeatAndHall />}
+        
+             <SelectionSeats
+              time={selectedTime}
+              hall={hall}
+              selectedDate={selectedDate}
+              selectedSeat={selectedSeat}
+
+              totalPrice={totalPrice}
+              selectedSeatPrice={selectedSeatPrice}
+              onContinue={handleContinue}
+
+              
+            
+            
+             />
+            </div>
+
+
+        </div>
+      )}
+  
+
       
 
-      <div className="flex justify-between">
-        {hall && selectedDate && selectedTime && !hasStarted && <ScreenSeat
-          hall={hall}
-          selectedSeat={selectedSeat}
-          onSelectSeat={onSelectSeat}
+ 
+      
+
+
+      {step === 2 && (
         
-        />}
-       
-         <SelectionSeats
-          time={time}
+        <FormSection
+          time={selectedTime}
           hall={hall}
           selectedDate={selectedDate}
           selectedSeat={selectedSeat}
 
           totalPrice={totalPrice}
-          selectedSeatPrice= {selectedSeatPrice}
-
           
-        
+          title={title}
+
         
         />
-
-        {/* <FormSection
-          time={time}
-          hall={hall}
-          selectedDate={selectedDate}
-          selectedSeat={selectedSeat}
-
-          totalPrice={totalPrice}
+       
+      )}
+    
 
         
-        /> */}
-        
-      </div>
+     
     
     </div>
   )
