@@ -10,15 +10,17 @@ import { price, vipPrice } from "@/app/_constant/hall"
 import { HALLS, HallId } from "@/app/_constant/hall"
 import { FormSection } from "./FormSection"
 
+
 type BookingPanelProps = {
   time?: string
   hall?: HallId
   title: string
+  movieId: number;
 }
 const showHasStarted = (date: string, time: string) =>
   Date.now() >= new Date(`${date}T${time}:00+08:00`).getTime()
 
-export const BookingPanel = ({time, hall, title}: BookingPanelProps) => {
+export const BookingPanel = ({time, hall, title, movieId}: BookingPanelProps) => {
 
   const [selectedDate, setSelectedDate] = useState("")
   const [hasStarted, setHasStarted] = useState(false)
@@ -175,6 +177,7 @@ export const BookingPanel = ({time, hall, title}: BookingPanelProps) => {
           totalPrice={totalPrice}
           
           title={title}
+          movieId= {movieId}
 
         
         />

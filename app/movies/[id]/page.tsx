@@ -89,7 +89,7 @@ const MovieDetailPage = async ({ params }: PageProps<"/movies/[id]">) => {
         </div>
       </div>
 
-      <BookingPanel time={scheduledMovie.time} hall={scheduledMovie.hall} title={scheduledMovie.title} />
+      <BookingPanel time={scheduledMovie.time} hall={scheduledMovie.hall} title={scheduledMovie.title}   movieId= {scheduledMovie.id} />
     </div>
   );
 };

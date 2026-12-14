@@ -78,4 +78,5 @@ export type RegistrationPayLoad = {
   hall: HallId;
   selectedSeat: string[];
   totalPrice: number;
+  movieId: number;
 };
