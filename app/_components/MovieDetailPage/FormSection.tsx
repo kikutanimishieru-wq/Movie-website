@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 
 type SelectionSeatsProps = {
   time: string;
-  hall: HallId;
+  hall: any;
   selectedDate: string;
   selectedSeat: string[];
   totalPrice: number;
@@ -24,8 +24,7 @@ export const FormSection = ({ time, hall, selectedDate, selectedSeat, totalPrice
   const [phoneNumber, setPhoneNumber] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-  const router= useRouter()
-
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -37,24 +36,21 @@ export const FormSection = ({ time, hall, selectedDate, selectedSeat, totalPrice
     }
 
     setError("");
-  
 
     const values: RegistrationPayLoad = { movieId, title, selectedDate, time, hall, selectedSeat, totalPrice, ...result.data };
-    setIsLoading(true)
+    setIsLoading(true);
 
     try {
-     const bookingId= await saveValue(values)
-    
-     router.push(`/ticket/${bookingId}`, {
-      scroll: true,
-     })
-    }
-    catch {
+      const bookingId = await saveValue(values);
+
+      router.push(`/ticket/${bookingId}`, {
+        scroll: true,
+      });
+    } catch {
       console.error(error);
-      setError("Failed to save booking. Please try again.")
-    }
-    finally{
-      setIsLoading(false)
+      setError("Failed to save booking. Please try again.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -90,14 +86,10 @@ export const FormSection = ({ time, hall, selectedDate, selectedSeat, totalPrice
             <Input className="w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 " value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} placeholder="99112233"></Input>
           </div>
 
-          {error&&(
-          <p className="text-sm text-red-500">
-            {error}
-          </p>
-          )}
-          <Button type="submit"
-          disabled={isLoading}>
-            {isLoading? "Booking..." :"Confirm booking" }</Button>
+          {error && <p className="text-sm text-red-500">{error}</p>}
+          <Button type="submit" disabled={isLoading}>
+            {isLoading ? "Booking..." : "Confirm booking"}
+          </Button>
         </form>
 
         <p className="text-center text-xs text-muted-foreground">Keep your ticket link private. Your QR code is your entry pass.</p>
