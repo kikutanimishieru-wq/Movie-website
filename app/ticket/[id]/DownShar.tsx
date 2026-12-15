@@ -19,6 +19,14 @@ export const DownShare = ({ booking, movie }: DownShareProps) => {
     if (!ticketRef.current) {
       return;
     }
+ const handleShare = async () => {
+  const url = window.location.href;
+
+if (typeof navigator.share === "function") {
+  console.log("Share supported");
+} else {
+  console.log("Share not supported");
+}
 
     const dataUrl = await toPng(ticketRef.current, { cacheBust: true, pixelRatio: 2 });
 
@@ -124,4 +132,4 @@ export const DownShare = ({ booking, movie }: DownShareProps) => {
       </div>
     </div>
   );
-};
+}
