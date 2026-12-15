@@ -20,7 +20,7 @@ export const DownShare = ({ booking, movie }: DownShareProps) => {
       return;
     }
 
-    const dataUrl = await toPng(ticketRef.current);
+    const dataUrl = await toPng(ticketRef.current, { cacheBust: true, pixelRatio: 2 });
 
     const link = document.createElement("a");
 
