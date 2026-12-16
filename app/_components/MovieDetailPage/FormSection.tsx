@@ -37,7 +37,10 @@ export const FormSection = ({ time, hall, selectedDate, selectedSeat, totalPrice
 
     setError("");
 
-    const values: RegistrationPayLoad = { movieId, title, selectedDate, time, hall, selectedSeat, totalPrice, ...result.data };
+    const values: RegistrationPayLoad = {
+      movieId, title, selectedDate, time, hall,
+      selectedSeat, totalPrice, ...result.data
+    };
     setIsLoading(true);
 
     try {
@@ -62,28 +65,29 @@ export const FormSection = ({ time, hall, selectedDate, selectedSeat, totalPrice
         <Badge className="w-120 h-30.75 flex flex-col rounded-xl border bg-muted/30 p-4">
           <div className="flex flex-col justify-start">
             <p className="font-semibold text-white">{title}</p>
-            <p className="mt-1 text-xs text-white">
+            <p className="mt-2 text-base text-muted-foreground">
               {selectedDate} {time} {selectedSeat}
             </p>
           </div>
 
-          <div className="mt-4 flex justify-between text-sm gap-5 ">
-            <p className="text-white">{selectedSeat.length}</p>
-            <p className="font-semibold text-white">{totalPrice}</p>
+          <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-6">
+            <p className="text-white text-lg">{selectedSeat.length} {`tickets` }</p>
+            <p className="font-semibold text-white text-2xl ">{totalPrice}</p>
           </div>
         </Badge>
 
-        <form className="space-y-4" onSubmit={handleSubmit}>
+        <form className="space-y-4 mt-8 flex flex-col gap-6" onSubmit={handleSubmit}>
           <div className="space-y-2">
             <p className="text-white flex items-center text-sm">Full name</p>
 
-            <Input className="w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 " placeholder="Your full name" value={fullName} onChange={(e) => setFullName(e.target.value)}></Input>
+            <Input className="h-14 rounded-xl border border-white/30 bg-[#222222] px-5 text-lg text-white" placeholder="Your full name" value={fullName} onChange={(e) => setFullName(e.target.value)}></Input>
           </div>
 
           <div className="space-y-2">
             <p className="font-semibold text-white">Phone number</p>
 
-            <Input className="w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 " value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} placeholder="99112233"></Input>
+            <Input className="h-14 rounded-xl border border-white/30 bg-[#222222] px-5 text-lg text-white"
+              value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} placeholder="99112233"></Input>
           </div>
 
           {error && <p className="text-sm text-red-500">{error}</p>}

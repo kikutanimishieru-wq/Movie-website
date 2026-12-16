@@ -1,7 +1,7 @@
 "use server";
 
 import { RegistrationPayLoad } from "@/app/_constant/hall";
-import { get, put } from "@vercel/blob"
+import { get, put, list } from "@vercel/blob"
 import { randomUUID } from "node:crypto";
 import { STATUS_CODES } from "node:http";
 
@@ -31,7 +31,9 @@ export const getBooking= async (bookingId: string)=> {
 
         const booking= await response.json()
         return booking
-       
+}
 
-    }
+export const getTakenSeats = async () => {
+    await list ()
+}
 

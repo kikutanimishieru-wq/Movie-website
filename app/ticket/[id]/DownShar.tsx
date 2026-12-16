@@ -6,6 +6,8 @@ import { useRef } from "react";
 import { toPng } from "html-to-image";
 import { RegistrationPayLoad } from "@/app/_constant/hall";
 import { QRCodeSVG } from "qrcode.react";
+import { url } from "inspector";
+
 
 type DownShareProps = {
   booking: RegistrationPayLoad & { id: string };
@@ -37,9 +39,34 @@ if (typeof navigator.share === "function") {
     console.log(link);
     link.click();
   };
+        
+    
+    const handleShare = async () => {
+    const url = window.location.href;
+
+        try {
+            if (typeof navigator.share === "function") {
+            await navigator.share({
+                title: movie.title,
+                text: "My cinema ticket",
+                url,
+            });
+            } else {
+            await navigator.clipboard.writeText(url);
+            alert("Link copied!");
+            }
+        } catch (error) {
+            if (error instanceof Error && error.name === "AbortError") {
+                return;
+            }
+
+            console.error(error);
+}
+    };
 
   return (
-    <div className="mx-auto max-w-sm px-4 py-10">
+      <div className="mx-auto max-w-sm px-4 py-10">
+          
       <h1 className="mb-6 text-xl font-semibold">Booking confirmed</h1>
 
       <div ref={ticketRef} className="overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 text-white">
@@ -125,10 +152,14 @@ if (typeof navigator.share === "function") {
           Download ticket
         </Button>
 
-        <Button variant="outline" className="flex h-12 items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900 px-4 text-sm font-medium text-white hover:bg-neutral-800 mt-4">
+              <Button
+                onClick={handleShare}
+                  variant="outline" className="flex h-12 items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900 px-4 text-sm font-medium text-white hover:bg-neutral-800 mt-4">
           <Share2 className="size-4" />
           Share
-        </Button>
+              </Button>
+              
+        
       </div>
     </div>
   );

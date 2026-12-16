@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { getMovieDetails } from "@/libs/tmdb";
 import { QRCodeSVG } from "qrcode.react";
 import { DownShare } from "./DownShar";
-
+import { Badge } from "@/components/ui/badge";
+import { Button, Input } from "@base-ui/react";
+import { TicketCheckin } from "./TicketCheckin";
 
 const TicketDetail = async ({ params, searchParams }: PageProps<"/ticket/[id]">) => {
   const { id } = await params;
@@ -18,19 +20,17 @@ const TicketDetail = async ({ params, searchParams }: PageProps<"/ticket/[id]">)
 
   const movie = await getMovieDetails(booking.movieId);
   if (!movie) {
-  notFound();
-}
+    notFound();
+  }
 
   const qr = search.qr ?? "";
- 
 
   return (
     <div>
-      
       <DownShare booking={booking} movie={movie} />
-   </div>
-    
-    
+
+      {qr === "1" && <TicketCheckin/>}
+    </div>
   );
 };
 
