@@ -33,7 +33,5 @@ export const getBooking= async (bookingId: string)=> {
         return booking
 }
 
-export const getTakenSeats = async () => {
-    await list ()
-}
+
 
