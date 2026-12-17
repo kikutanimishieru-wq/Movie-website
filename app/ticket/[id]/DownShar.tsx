@@ -6,7 +6,6 @@ import { useRef } from "react";
 import { toPng } from "html-to-image";
 import { RegistrationPayLoad } from "@/app/_constant/hall";
 import { QRCodeSVG } from "qrcode.react";
-import { url } from "inspector";
 
 
 type DownShareProps = {
@@ -15,20 +14,14 @@ type DownShareProps = {
 };
 
 export const DownShare = ({ booking, movie }: DownShareProps) => {
+  
   const ticketRef = useRef<HTMLDivElement>(null);
 
   const handleDownload = async () => {
     if (!ticketRef.current) {
       return;
     }
- const handleShare = async () => {
-  const url = window.location.href;
 
-if (typeof navigator.share === "function") {
-  console.log("Share supported");
-} else {
-  console.log("Share not supported");
-}
 
     const dataUrl = await toPng(ticketRef.current, { cacheBust: true, pixelRatio: 2 });
 
