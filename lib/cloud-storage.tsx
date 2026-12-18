@@ -39,6 +39,7 @@ await put(
     contentType: "application/json",
   }
 );
+    return newData.id
   
 };
 export const getBooking = async (bookingId: string) => {
