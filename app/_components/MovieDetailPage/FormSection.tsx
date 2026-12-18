@@ -8,6 +8,7 @@ import { bookingSchema } from "@/lib/bookingSchema";
 import { RegistrationPayLoad } from "@/app/_constant/hall";
 import { saveValue } from "@/lib/cloud-storage";
 import { useRouter } from "next/navigation";
+import { DialogContent } from "@/components/ui/dialog";
 
 type SelectionSeatsProps = {
   time: string;
@@ -59,46 +60,122 @@ export const FormSection = ({ time, hall, selectedDate, selectedSeat, totalPrice
   };
 
   return (
-    <div>
-      <Badge className="w-lg h-139.75 gap-4 rounded-xl bg-popover flex flex-col items-start">
-        <p className="text-2xl text-white">You’re almost there.</p>
-        <p className="w-120 h-10 text-sm text-muted-foreground ">Add your details to reserve these seats. No payment is collected in this learning app.</p>
-        <Badge className="w-120 h-30.75 flex flex-col rounded-xl border bg-muted/30 p-4">
-          <div className="flex flex-col justify-start">
-            <p className="font-semibold text-white">{title}</p>
-            <p className="mt-2 text-base text-muted-foreground">
-              {selectedDate} {time} {selectedSeat}
-            </p>
+<DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] gap-0 overflow-y-auto rounded-4xl border bg-background p-4 text-foreground sm:max-w-lg">
+    <div className="pt-2">
+
+      {/* Header */}
+      <div className="space-y-2">
+        <h2 className="pr-8 text-2xl font-medium">
+          You’re almost there.
+        </h2>
+
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          Add your details to reserve these seats. No payment is
+          collected in this learning app.
+        </p>
+      </div>
+
+      {/* Booking summary */}
+      <div className="mt-4 rounded-2xl border p-3">
+        <div className="space-y-2">
+          <p className="text-base font-semibold">
+            {title}
+          </p>
+
+          <p className="text-sm text-muted-foreground">
+            {selectedDate} · {time} · Hall {hall}
+          </p>
+
+          <div className="flex flex-wrap gap-2 pt-1">
+            {selectedSeat.map((seat) => (
+              <span
+                key={seat}
+                className="rounded-md border bg-background px-3 py-1 text-xs font-medium"
+              >
+                {seat}
+              </span>
+            ))}
           </div>
+        </div>
 
-          <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-6">
-            <p className="text-white text-lg">{selectedSeat.length} {`tickets` }</p>
-            <p className="font-semibold text-white text-2xl ">{totalPrice}</p>
-          </div>
-        </Badge>
+        {/* Total price */}
+        <div className="mt-4 flex items-center justify-between border-t pt-4">
+          <p className="text-sm text-muted-foreground">
+            {selectedSeat.length} tickets
+          </p>
 
-        <form className="space-y-4 mt-8 flex flex-col gap-6" onSubmit={handleSubmit}>
-          <div className="space-y-2">
-            <p className="text-white flex items-center text-sm">Full name</p>
+          <p className="text-xl font-semibold">
+            ₮ {totalPrice.toLocaleString("en-US")}
+          </p>
+        </div>
+      </div>
 
-            <Input className="h-14 rounded-xl border border-white/30 bg-[#222222] px-5 text-lg text-white" placeholder="Your full name" value={fullName} onChange={(e) => setFullName(e.target.value)}></Input>
-          </div>
+      {/* Booking form */}
+      <form
+        className="mt-6 space-y-5"
+        onSubmit={handleSubmit}
+      >
+        {/* Full name */}
+        <div className="space-y-2">
+          <label
+            htmlFor="fullName"
+            className="text-sm font-medium"
+          >
+            Full name
+          </label>
 
-          <div className="space-y-2">
-            <p className="font-semibold text-white">Phone number</p>
+          <Input
+            id="fullName"
+            className="h-12 w-full rounded-xl border border-input bg-background px-4 text-sm placeholder:text-muted-foreground"
+            placeholder="Your full name"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+          />
+        </div>
 
-            <Input className="h-14 rounded-xl border border-white/30 bg-[#222222] px-5 text-lg text-white"
-              value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} placeholder="99112233"></Input>
-          </div>
+        {/* Phone number */}
+        <div className="space-y-2">
+          <label
+            htmlFor="phoneNumber"
+            className="text-sm font-medium"
+          >
+            Phone number
+          </label>
 
-          {error && <p className="text-sm text-red-500">{error}</p>}
-          <Button type="submit" disabled={isLoading}>
-            {isLoading ? "Booking..." : "Confirm booking"}
-          </Button>
-        </form>
+          <Input
+            id="phoneNumber"
+            type="tel"
+            inputMode="numeric"
+            className="h-12 w-full rounded-xl border border-input bg-background px-4 text-sm placeholder:text-muted-foreground"
+            placeholder="99112233"
+            value={phoneNumber}
+            onChange={(e) => setPhoneNumber(e.target.value)}
+          />
+        </div>
 
-        <p className="text-center text-xs text-muted-foreground">Keep your ticket link private. Your QR code is your entry pass.</p>
-      </Badge>
+        {/* Error message */}
+        {error && (
+          <p className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-500">
+            {error}
+          </p>
+        )}
+
+        {/* Confirm button */}
+        <Button
+          type="submit"
+          disabled={isLoading}
+          className="h-12 w-full rounded-xl bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isLoading ? "Booking..." : "Confirm booking"}
+        </Button>
+      </form>
+
+      {/* Footer */}
+      <p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground">
+        Keep your ticket link private. Your QR code is your entry pass.
+      </p>
+
     </div>
-  );
+ </DialogContent>
+);
 };

@@ -10,15 +10,15 @@ type SearchingProps = {
 
 export const Searching = ({ value, onSearchChange, MovieCount }: SearchingProps) => {
   return (
-    <div className="flex justify-between mb-8 mt-8 max-w-7xl mx-auto ">
-      <div className="flex gap-3.5">
-        <p className="text-4xl text-[#171717] dark:text-white">Now showing</p>
-        <p className="text-sm font-normal">{MovieCount }</p>
+    <div className="flex flex-wrap items-start justify-between gap-5 px-5 pt-12 md:px-8">
+      <div className="flex items-baseline gap-2.5">
+        <p className="text-3xl font-bold">Now showing</p>
+        <p className="text-sm text-muted-foreground">{MovieCount }</p>
       </div>
 
-      <div className="relative">
-        <Search className="absolute left-3.5 top-3 size-4" />
-        <Input placeholder="Find your next movie..." type="text" value={value} onChange={(event) => onSearchChange(event.target.value)} className="px-10 w-full h-10 min-w-0 border border-input rounded-2xl" />
+      <div className="relative w-full md:w-72">
+        <Search className="absolute top-3.5 left-3 size-4 text-muted-foreground" />
+        <Input placeholder="Find your next movie..." type="text" value={value} onChange={(event) => onSearchChange(event.target.value)} className="h-11 w-full rounded-3xl border border-stone-300 pr-4 pl-10 text-sm dark:border-neutral-600" />
       </div>
     </div>
   );

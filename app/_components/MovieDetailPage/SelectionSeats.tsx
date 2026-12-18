@@ -22,51 +22,73 @@ export const SelectionSeats = ({time, hall, selectedDate, selectedSeat, totalPri
   
   
   return (
-    <div>
-      
-      <Badge className='w-84.75 h-75 rounded-xl border bg-card p-6'>
-        <div className='space-y-5'>
-          <div className='flex gap-2'>
-            <ArmchairIcon className='text-sm text-white'/>
-            <p className='text-sm text-white'>Your selection</p>
-            
+  <div className="w-full self-start xl:sticky xl:top-[65px] xl:col-start-2 xl:row-start-2 xl:row-span-2">
+    <div className="rounded-2xl border bg-background p-6">
+      <div className="space-y-5">
 
-          </div>
-          <p className='text-sm text-white'>{selectedDate} · {time}  · {`Hall`} {hall}</p>
-            
-          
-          <ul className="text-white">
-            {selectedSeatPrice.map(({ seat, SeatPriceRow }) => (
-              <li key={seat}>{seat} · {SeatPriceRow}</li>
-            ))}
-          </ul>
-          <p className='text-sm text-white'>Your perfect seats are waiting</p>
-
-          
-          <div className='h-0.5 bg-white'></div>
-          
-          <div className='flex items-center justify-between'>
-                  <p className='text-sm text-white' >{selectedSeat.length} seats</p>
-            <p className='text-2xl text-white'>{totalPrice }</p>
-          </div>
-        
-         
-          
-        <Button
-          onClick={onContinue}
-          className="h-12 w-full bg-primary rounded-xl"
-        >
-          Continue
-        </Button>
-    
-  
-
-            
-            <p className='text-sm text-white'>Seats are reserved when you confirm your booking</p>
+        {/* Header */}
+        <div className="flex items-center gap-2">
+          <ArmchairIcon className="size-5" />
+          <p className="text-sm font-semibold">
+            Your selection
+          </p>
         </div>
 
-      </Badge>
-    
+        {/* Date and time */}
+        <p className="text-sm text-muted-foreground">
+          {[
+            selectedDate,
+            time ? time : "Choose a showtime.",
+            hall ? `Hall ${hall}` : "",
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+
+        {/* Selected seats */}
+        <div className="flex flex-wrap gap-2 text-sm text-muted-foreground">
+          {selectedSeat.length === 0
+            ? "Your perfect seats are waiting."
+            : selectedSeatPrice.map(({ seat, SeatPriceRow }) => (
+                <div
+                  key={seat}
+                  className="w-27 rounded-lg border border-primary/30 px-3 py-2 text-xs text-primary dark:text-stone-200"
+                >
+                  {seat} · {SeatPriceRow.toLocaleString()} ₮
+                </div>
+              ))}
+        </div>
+
+        {/* Divider */}
+        <div className="h-px bg-border" />
+
+        {/* Total price */}
+        <div className="flex items-center justify-between">
+          <p className="text-xs text-muted-foreground">
+            {selectedSeat.length} seats
+          </p>
+
+          <div className="text-2xl font-semibold">
+            ₮ {totalPrice.toLocaleString()}
+          </div>
+        </div>
+
+        {/* Continue button */}
+        <Button
+          onClick={onContinue}
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-medium disabled:opacity-60 text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          Continue
+          <span className="text-lg">→</span>
+        </Button>
+
+        {/* Footer */}
+        <p className="text-center text-xs text-muted-foreground">
+          Seats are reserved when you confirm your booking.
+        </p>
+
+      </div>
     </div>
-  )
+  </div>
+);
 }

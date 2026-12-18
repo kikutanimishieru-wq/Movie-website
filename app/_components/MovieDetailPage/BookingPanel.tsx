@@ -10,6 +10,7 @@ import { price, vipPrice } from "@/app/_constant/hall";
 import { HALLS, HallId } from "@/app/_constant/hall";
 import { FormSection } from "./FormSection";
 import { SavedSeats } from "@/lib/cloud-storage";
+import { Dialog } from "@/components/ui/dialog";
 
 type BookingPanelProps = {
   time?: string;
@@ -106,19 +107,19 @@ export const BookingPanel = ({ time, hall, title, movieId }: BookingPanelProps) 
 }, [movieId, selectedDate, selectedTime]);
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+    <div className="w-full px-4 py-12">
       {step === 1 && (
-        <div>
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 xl:grid-cols-[minmax(0,1fr)_18.75rem] [&>:first-child]:col-span-full">
           <DateAndLocation time={time} selectedDate={selectedDate} onDateSelect={onDateSelect} onTimeSelect={onTimeSelect} hasStarted={hasStarted} />
           {hall && <SeatAndHallHeading hall={hall} />}
 
-          <div className="flex justify-between">{hall && selectedDate && selectedTime && !hasStarted && <ScreenSeat
+          <div className="min-w-0 empty:hidden xl:col-start-1 xl:row-start-3">{hall && selectedDate && selectedTime && !hasStarted && <ScreenSeat
             hall={hall}
             selectedSeat={selectedSeat}
             onSelectSeat={onSelectSeat}
             takenSeat={takenSeats}/>}</div>
 
-          <div className="flex">
+          <div className="contents">
             {!selectedTime && <SeatAndHall />}
 
             <SelectionSeats time={selectedTime} hall={hall} selectedDate={selectedDate} selectedSeat={selectedSeat} totalPrice={totalPrice} selectedSeatPrice={selectedSeatPrice} onContinue={handleContinue} />
@@ -126,7 +127,24 @@ export const BookingPanel = ({ time, hall, title, movieId }: BookingPanelProps) 
         </div>
       )}
 
-      {step === 2 && <FormSection time={selectedTime} hall={hall} selectedDate={selectedDate} selectedSeat={selectedSeat} totalPrice={totalPrice} title={title} movieId={movieId} />}
+      <Dialog
+  open={step === 2}
+  onOpenChange={(open) => {
+    if (!open) {
+      setStep(1);
+    }
+  }}
+>
+  <FormSection
+    time={selectedTime}
+    hall={hall}
+    selectedDate={selectedDate}
+    selectedSeat={selectedSeat}
+    totalPrice={totalPrice}
+    title={title}
+    movieId={movieId}
+  />
+</Dialog>
     </div>
   );
 };

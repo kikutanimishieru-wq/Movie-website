@@ -14,7 +14,7 @@ export const HallFilter = ({ selectedCategory, onCategoryChange }: HallfilterPro
 
   return (
     <div>
-      <div className="flex flex-wrap gap-3 max-w-7xl mx-auto">
+      <div className="my-8 flex flex-wrap items-center gap-2 px-5 md:px-8">
         {hall.map((item) => (
             
          
@@ -25,7 +25,7 @@ export const HallFilter = ({ selectedCategory, onCategoryChange }: HallfilterPro
               id={item}
              onClick={() => onCategoryChange(item)}
                
-                className={`rounded-full border px-4 py-2 ${selectedCategory === item ? "bg-black text-white" : "bg-white text-black"}`}>
+                className={`rounded-2xl border px-2.5 py-1.5 text-xs font-medium ${selectedCategory === item ? "border-transparent bg-black text-white dark:bg-neutral-200 dark:text-black" : "border-stone-300 dark:border-neutral-600"}`}>
             {item}
         </button>
             

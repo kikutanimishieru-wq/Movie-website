@@ -22,9 +22,9 @@ export const DateAndLocation = ({ time, onDateSelect, onTimeSelect, hasStarted, 
     
   
   return (
-    <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between">
-              <div className="flex gap-3.5 mb-6">
+    <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+              <div className="mb-6 flex items-center gap-3">
                    <div className="h-8 w-8 rounded-full text-xs bg-primary/10 flex justify-center items-center ">01</div>
                     <p className="text-xl font-semibold">Pick your Moment</p>
               </div>
@@ -35,14 +35,14 @@ export const DateAndLocation = ({ time, onDateSelect, onTimeSelect, hasStarted, 
 
       </div>
 
-      <div className="mb-5 flex gap-2 overflow-x-auto pb-2">
+      <div className="flex gap-2 overflow-x-auto pb-2">
            {dates.map((date) => (
        
         <Button
           key={format(date, "yyyy-MM-dd")}
           type="button"
     
-          className="rounded-xl border px-4 py-2 flex flex-col min-w-24 h-16"
+          className="flex h-16 min-w-24 flex-col rounded-xl border px-4 py-2"
                
             onClick={()=>{onDateSelect (format(date, "EEE, MMM dd,  YYY"))}}
              >

@@ -5,21 +5,21 @@ import { Clapperboard } from "lucide-react";
 import Link from "next/link";
 export const Header = () => {
   return (
-    <div className="sticky top-0 z-50 flex justify-between items-center   px-5  h-18 bg-[white] dark:bg-[#171717]">
-      <div className="flex gap-5 items-center ml-5">
-        <div className=" size-9.5  dark:bg-[white] bg-[#171717] flex items-center justify-center rounded-lg   ">
-          <Clapperboard className="size-5.5 shrink-0 dark:text-[#171717] text-white" />
+    <div className="sticky top-0 z-50 flex h-[65px] items-center justify-between bg-background px-5 xl:mx-20">
+      <div className="flex items-center gap-2">
+        <div className="rounded-xl bg-[#9F0712] p-2">
+          <Clapperboard className="size-6 text-white" />
         </div>
 
         <p className="text-2xl font-black  text-[#171717] dark:text-white">Box Office</p>
       </div>
 
-      <div className=" flex gap-6 items-center">
-        <p className="text-[#171717] dark:text-white text-[14px]">Now Showing</p>
+      <div className="flex items-center gap-1">
+        <p className="mr-2 hidden text-sm text-muted-foreground md:block">Now Showing</p>
        
         <Link href={"/scan"}>
 
-          <ScanLine className="size-5 shrink-0 text-[#171717] dark:text-white" />
+          <ScanLine className="size-9 rounded-lg border border-current p-2" />
           
         </Link>
 

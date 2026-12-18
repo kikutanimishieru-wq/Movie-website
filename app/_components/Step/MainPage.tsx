@@ -23,7 +23,7 @@ export const MainPage = ({ movies }: MainPageProps) => {
   const movieCount = filteredMovies?.length;
 
   return (
-    <div>
+    <div className="pb-20 xl:mx-20">
       {movies[0] && <MovieHero movie={movies[0]} />}
       <Searching value={searchTerm} onSearchChange={setSearchTerm} MovieCount= {movieCount} />
       <HallFilter onCategoryChange={setFilter} selectedCategory={filter} />
