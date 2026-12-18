@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ScreenSeat } from "../Seats/ScreenSeat";
 import { DateAndLocation } from "./DateAndLocation";
 import { SelectionSeats } from "./SelectionSeats";
@@ -9,6 +9,7 @@ import { SeatAndHallHeading } from "./SeatAndHallHeading";
 import { price, vipPrice } from "@/app/_constant/hall";
 import { HALLS, HallId } from "@/app/_constant/hall";
 import { FormSection } from "./FormSection";
+import { SavedSeats } from "@/lib/cloud-storage";
 
 type BookingPanelProps = {
   time?: string;
@@ -18,9 +19,11 @@ type BookingPanelProps = {
 };
 const showHasStarted = (date: string, time: string) => Date.now() >= new Date(`${date}T${time}:00+08:00`).getTime();
 
+
 export const BookingPanel = ({ time, hall, title, movieId }: BookingPanelProps) => {
   const [selectedDate, setSelectedDate] = useState("");
   const [hasStarted, setHasStarted] = useState(false);
+  const [takenSeats, setTakenSeats] = useState<string[]>([]);
 
   const onDateSelect = (date: string) => {
     setSelectedDate(date);
@@ -85,6 +88,23 @@ export const BookingPanel = ({ time, hall, title, movieId }: BookingPanelProps) 
     }
   };
 
+  useEffect(() => {
+  if (!selectedDate || !selectedTime) return;
+
+  const loadSeats = async () => {
+    const seats = await SavedSeats({
+      movieId,
+      selectedDate,
+      time: selectedTime,
+    });
+
+    setTakenSeats(seats);
+    console.log(seats);
+  };
+
+  loadSeats();
+}, [movieId, selectedDate, selectedTime]);
+
   return (
     <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
       {step === 1 && (
@@ -92,7 +112,11 @@ export const BookingPanel = ({ time, hall, title, movieId }: BookingPanelProps) 
           <DateAndLocation time={time} selectedDate={selectedDate} onDateSelect={onDateSelect} onTimeSelect={onTimeSelect} hasStarted={hasStarted} />
           {hall && <SeatAndHallHeading hall={hall} />}
 
-          <div className="flex justify-between">{hall && selectedDate && selectedTime && !hasStarted && <ScreenSeat hall={hall} selectedSeat={selectedSeat} onSelectSeat={onSelectSeat} />}</div>
+          <div className="flex justify-between">{hall && selectedDate && selectedTime && !hasStarted && <ScreenSeat
+            hall={hall}
+            selectedSeat={selectedSeat}
+            onSelectSeat={onSelectSeat}
+            takenSeat={takenSeats}/>}</div>
 
           <div className="flex">
             {!selectedTime && <SeatAndHall />}

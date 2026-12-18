@@ -45,6 +45,7 @@ export const FormSection = ({ time, hall, selectedDate, selectedSeat, totalPrice
 
     try {
       const bookingId = await saveValue(values);
+      console.log("Booking ID:", bookingId);
 
       router.push(`/ticket/${bookingId}`, {
         scroll: true,

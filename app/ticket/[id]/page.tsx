@@ -20,6 +20,8 @@ const TicketDetail = async ({ params, searchParams }: PageProps<"/ticket/[id]">)
 
   const movie = await getMovieDetails(booking.movieId);
   if (!movie) {
+    console.log("Ticket ID:", id);
+console.log("Booking found:", Boolean(booking));
     notFound();
   }
 

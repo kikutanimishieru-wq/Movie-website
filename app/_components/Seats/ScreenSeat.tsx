@@ -1,17 +1,20 @@
 import { HALLS, HallId } from "@/app/_constant/hall";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { X } from "lucide-react";
 
 type ScreenSeatProps = {
   hall: HallId;
   onSelectSeat: (seatId: string) => void;
   selectedSeat: string[];
+  takenSeat: string[]
 };
 
 export const ScreenSeat = ({
   hall,
   onSelectSeat,
   selectedSeat,
+  takenSeat
 }: ScreenSeatProps) => {
   const hallshow = HALLS[hall];
 
@@ -37,19 +40,25 @@ export const ScreenSeat = ({
                 {Array.from({ length: hallshow.columns }, (_, columnIndex) => {
                   const seatId = rowLabel + (columnIndex + 1);
 
+                  const isTaken= takenSeat.includes(seatId)
+
                   const isSelected = selectedSeat.includes(seatId);
 
                   return (
                     <div key={`row-${columnIndex}`}>
                       <Button
-                        className={`${isViprow ? "bg-yellow-300" : "bg-white"} 
-                    ${isSelected ? "bg-card text-white ring ring-primary" : ""}`}
+                        disabled={isTaken}
+                        className=
+                        {`${isViprow ? "bg-yellow-300" : "bg-white"} 
+                          ${isSelected ? "bg-card text-white ring ring-primary" : ""}
+                          ${isTaken ? " bg-neutral-700 text-white ring ring-primary" : ""}`}
                         onClick={() => {
                           onSelectSeat(seatId);
                         }}
                       >
+                        {isTaken ? <X className="size-4" /> : columnIndex + 1}
                         {" "}
-                        {columnIndex + 1}
+                   
                       </Button>
                     </div>
                   );

@@ -24,15 +24,22 @@ export const saveValue = async (values: RegistrationPayLoad) => {
     hall: values.hall,
   };
 
-  const storedSeats = await get(`seats/${seatData.movieId}-${seatData.selectedDate}-${seatData.time}.json`, { access: "private" });
+  
+const parsedResponse = await SavedSeats(seatData);
 
-  const response = await new Response(storedSeats?.stream).text();
-
-  const parsedResponse = JSON.parse(response).selectedSeat;
-
-  await put(`seats/${seatData.movieId}-${seatData.selectedDate}-${seatData.time}.json`, JSON.stringify({ ...seatData, selectedSeat: [...values.selectedSeat, ...parsedResponse] }), { access: "private", allowOverwrite: true, contentType: "application/json" });
-
-  return newData.id;
+await put(
+  `seats/${seatData.movieId}-${seatData.selectedDate}-${seatData.time}.json`,
+  JSON.stringify({
+    ...seatData,
+    selectedSeat: [...values.selectedSeat, ...parsedResponse],
+  }),
+  {
+    access: "private",
+    allowOverwrite: true,
+    contentType: "application/json",
+  }
+);
+  
 };
 export const getBooking = async (bookingId: string) => {
   const result = await get(`users/${bookingId}.json`, {
