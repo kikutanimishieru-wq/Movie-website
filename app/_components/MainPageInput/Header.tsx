@@ -6,13 +6,12 @@ import { ThemeChanger } from "@/app/_components/Theme";
 import { Clapperboard } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import path from "path";
+
 import { usePathname } from "next/navigation";
 export const Header = () => {
 
 
-  const path = usePathname()
-  
+const pathname = usePathname();
   return (
     <div className="sticky top-0 z-50 flex h-16.25 items-center justify-between bg-background px-5 xl:mx-20 gap-10">
       <div className="flex items-center gap-2">
@@ -26,7 +25,7 @@ export const Header = () => {
       <div className="flex items-center gap-5">
         
         <Link href="/"
-          className={cn("hidden text-sm sm:block", path === "/" ? "text-primary dark:text-stone-200" : "text-muted-foreground")}>
+          className={cn("hidden text-sm sm:block", pathname === "/" ? "text-primary dark:text-stone-200" : "text-muted-foreground")}>
             Now showing
         </Link>
         <Link href={"/scan"}>
