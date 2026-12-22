@@ -1,14 +1,13 @@
 import { getBooking } from "@/lib/cloud-storage";
-import { Download, Film, Share2 } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getMovieDetails } from "@/libs/tmdb";
-import { QRCodeSVG } from "qrcode.react";
 import { DownShare } from "./DownShar";
-import { Badge } from "@/components/ui/badge";
-import { Button, Input } from "@base-ui/react";
 import { TicketCheckin } from "./TicketCheckin";
 
-const TicketDetail = async ({ params, searchParams }: PageProps<"/ticket/[id]">) => {
+const TicketDetail = async ({
+  params,
+  searchParams,
+}: PageProps<"/ticket/[id]">) => {
   const { id } = await params;
   const search = await searchParams;
 
@@ -19,19 +18,27 @@ const TicketDetail = async ({ params, searchParams }: PageProps<"/ticket/[id]">)
   }
 
   const movie = await getMovieDetails(booking.movieId);
+
   if (!movie) {
-    console.log("Ticket ID:", id);
-console.log("Booking found:", Boolean(booking));
     notFound();
   }
 
-  const qr = search.qr ?? "";
+  const qr = search.qr === "1";
+  const isUsed = booking.status === "used";
 
   return (
     <div>
       <DownShare booking={booking} movie={movie} />
 
-      {qr === "1" && <TicketCheckin/>}
+      {isUsed && (
+        <p className="mt-4 text-center text-red-500">
+          This ticket has already been used.
+        </p>
+      )}
+
+      {qr && !isUsed && (
+        <TicketCheckin bookingId={id} />
+      )}
     </div>
   );
 };

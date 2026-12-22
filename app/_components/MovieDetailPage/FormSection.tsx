@@ -51,12 +51,15 @@ export const FormSection = ({ time, hall, selectedDate, selectedSeat, totalPrice
       router.push(`/ticket/${bookingId}`, {
         scroll: true,
       });
-    } catch {
-      console.error(error);
-      setError("Failed to save booking. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
+    } catch (error) {
+          setError(
+            error instanceof Error
+              ? error.message
+              : "Failed to save booking."
+          );
+        } finally {
+          setIsLoading(false);
+        }
   };
 
   return (

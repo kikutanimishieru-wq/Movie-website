@@ -1,25 +1,76 @@
 "use client";
 
 import { Button } from "@base-ui/react";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useZxing } from "react-zxing";
 import { ArrowLeft, CircleCheck, CircleX, RotateCcw, ScanLine } from "lucide-react";
 import Link from "next/link";
 
 export default function ScanPage() {
+
+
+  const [active, setActive] = useState(false);
+  const [error, setError] = useState("");
+
+  const handled = useRef(false);
+
+
   const [bookingId, setBookingId] = useState("");
   const { push } = useRouter();
   const { ref } = useZxing({
     formats: ["qr_code"],
-    paused: Boolean(bookingId),
+    paused: !active,
 
-    onDecodeResult(result) {
-      push(result.rawValue);
-    },
-  });
+   onDecodeResult(result) {
+    if (handled.current) return;
 
-  console.log(bookingId);
+    try {
+      const url = new URL(
+        result.rawValue,
+        window.location.origin
+      );
+
+      const isValidTicket =
+        url.origin === window.location.origin &&
+        /^\/ticket\/[a-f0-9-]{36}$/i.test(
+          url.pathname
+        );
+
+      if (!isValidTicket) {
+        setError("Invalid cinema ticket QR");
+        return;
+      }
+
+      handled.current = true;
+
+      setActive(false);
+      setError("");
+
+      push(url.pathname);
+
+    } catch {
+      setError("Invalid QR code");
+    }
+  },
+
+  onError() {
+    setError("Unable to access camera");
+    setActive(false);
+  },
+});
+
+const startScanner = () => {
+  if (!window.isSecureContext) {
+    setError("Camera requires HTTPS");
+    return;
+  }
+
+  handled.current = false;
+  setError("");
+  setActive(true);
+};
+  
   return (
     <div className="mx-auto max-w-lg px-5 py-12">
       <div className="mt-8 space-y-2">
@@ -80,10 +131,17 @@ export default function ScanPage() {
 
           <p className="text-center text-sm text-red-500"></p>
 
-          <Button className="h-12 w-full rounded-xl">
+          <Button className="h-12 w-full rounded-xl"
+          onClick={startScanner}>
             <RotateCcw className="size-4" />
-            Scan again
+            {active ? "Scan again" : "Start camera"}
           </Button>
+
+          {error && (
+          <p className="text-sm text-red-500">
+            {error}
+          </p>
+        )}
         </div>
       </div>
     </div>

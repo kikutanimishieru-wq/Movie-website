@@ -89,21 +89,41 @@ export const BookingPanel = ({ time, hall, title, movieId }: BookingPanelProps) 
     }
   };
 
-  useEffect(() => {
+useEffect(() => {
   if (!selectedDate || !selectedTime) return;
 
-  const loadSeats = async () => {
-    const seats = await SavedSeats({
-      movieId,
-      selectedDate,
-      time: selectedTime,
-    });
+  let cancelled = false;
 
-    setTakenSeats(seats);
-    console.log(seats);
+  const loadSeats = async () => {
+    try {
+      const seats = await SavedSeats({
+        movieId,
+        selectedDate,
+        time: selectedTime,
+      });
+
+      if (cancelled) return;
+
+      setTakenSeats(seats);
+
+      setSelectedSeat((previous) =>
+        previous.filter(
+          (seat) => !seats.includes(seat)
+        )
+      );
+    } catch (error) {
+      console.error("Failed to load seats", error);
+    }
   };
 
   loadSeats();
+
+  const interval = setInterval(loadSeats, 10000);
+
+  return () => {
+    cancelled = true;
+    clearInterval(interval);
+  };
 }, [movieId, selectedDate, selectedTime]);
 
   return (

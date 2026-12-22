@@ -1,7 +1,7 @@
 "use server";
 
 import { HallId, RegistrationPayLoad } from "@/app/_constant/hall";
-import { get, put } from "@vercel/blob";
+import { get, put, del } from "@vercel/blob";
 import { randomUUID } from "node:crypto";
 import { STATUS_CODES } from "node:http";
 

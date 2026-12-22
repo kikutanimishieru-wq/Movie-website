@@ -7,40 +7,67 @@ import { checkpin } from '@/lib/check-in'
 import { Button } from '@/components/ui/button'
 import { useRouter } from "next/navigation";
 
+type TicketCheckinProps = {
+  bookingId: string;
+};
 
-export const TicketCheckin = () => {
+export const TicketCheckin = ({
+  bookingId,
+}: TicketCheckinProps) => {
   
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
 
   const [savePin, setSavePin] = useState("")
+  const [success, setSuccess] = useState(false);
 
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+const handleSubmit = async (
+  e: React.FormEvent<HTMLFormElement>
+) => {
   e.preventDefault();
 
   setIsLoading(true);
-    setError("");
-    
-    router.replace("/scan");
+  setError("");
 
   try {
-    const isValid = await checkpin(savePin);
+    const result = await checkpin(
+      savePin,
+      bookingId
+    );
 
-    if (!isValid) {
-      setError("Incorrect staff PIN");
+    if (!result.success) {
+      setError(result.message);
       return;
     }
 
-    console.log("PIN correct");
+    setSuccess(true);
+    setSavePin("");
+
+    router.refresh();
+
   } catch {
-    setError("Something went wrong. Please try again.");
+    setError("Something went wrong.");
   } finally {
     setIsLoading(false);
   }
 };
-    
+    if (success) {
+  return (
+    <div className="space-y-4 text-center">
+      <p className="text-green-500">
+        Check-in successful
+      </p>
+
+      <Button
+        onClick={() => router.replace("/scan")}
+      >
+        Scan next ticket
+      </Button>
+    </div>
+  );
+}
   
 
   return (
