@@ -16,8 +16,13 @@ export const Header = () => {
 
       <div className="flex items-center gap-1">
         
-        <p className="mr-2 hidden text-sm text-muted-foreground md:block">Now Showing</p>
-       
+        
+       <Link
+            href="/"
+            className="mr-2 hidden text-sm text-muted-foreground md:block"
+          >
+            Now Showing
+          </Link>
         <Link href={"/scan"}>
 
           <ScanLine className="size-9 rounded-lg border border-current p-2" />
