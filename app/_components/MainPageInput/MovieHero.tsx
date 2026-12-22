@@ -41,9 +41,13 @@ export const MovieHero = ({ movie }: MoviesCardProps) => {
             Get tickets
           </Link>
 
-          <Button type="button" className="rounded-xl border border-white/20 px-3 py-4 text-sm font-medium hover:bg-white/10">
-            Browse lineup
-          </Button>
+
+          <Link href="#now-showing">
+            <Button type="button" className="rounded-xl border border-white/20 px-3 py-4 text-sm font-medium hover:bg-white/10">
+                Browse lineup
+              
+              </Button>
+             </Link>
         </div>
       </div>
     </div>
