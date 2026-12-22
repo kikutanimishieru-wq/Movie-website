@@ -47,7 +47,7 @@ export default function ScanPage() {
       setActive(false);
       setError("");
 
-      push(url.pathname);
+      push(`${url.pathname}?qr=1`);   
 
     } catch {
       setError("Invalid QR code");
@@ -96,8 +96,10 @@ const startScanner = () => {
 
                 <div className="absolute bottom-0 right-0 size-10 rounded-br-2xl border-b-4 border-r-4 border-white" />
 
-                <div className="absolute inset-x-2 top-1/2 h-0.5 animate-pulse bg-red-500" />
-              </div>
+                {active && (
+                  <div className="absolute inset-x-2 top-1/2 h-0.5 animate-pulse bg-red-500" />
+                )}
+                </div>
             </div>
           )}
 
@@ -125,7 +127,11 @@ const startScanner = () => {
             <div className="flex items-center justify-center gap-2">
               <ScanLine className="size-5" />
 
-              <p className="text-sm text-muted-foreground">Looking for a QR code...</p>
+              <p className="text-sm text-muted-foreground">
+                {active
+                  ? "Looking for a QR code..."
+                  : "Start camera to scan a ticket"}
+              </p>
             </div>
           )}
 

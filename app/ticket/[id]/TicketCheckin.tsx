@@ -75,7 +75,7 @@ const handleSubmit = async (
           
 
         <div className="flex  justify-center">
-          <form onSubmit={handleSubmit} className="w-88 h-59.5 rounded-xl border border-border flex flex-col  px-4">
+          <form onSubmit={handleSubmit} className="w-full max-w-sm rounded-2xl border border-border bg-card p-5 space-y-4">
           <div className="flex items-center justify-between  mt-4 ">
               <p className="text-sm font-semibold">Staff admission</p>
               <p className="text-xs text-muted-foreground">Awaitin check in</p>

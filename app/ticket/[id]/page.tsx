@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getMovieDetails } from "@/libs/tmdb";
 import { DownShare } from "./DownShar";
 import { TicketCheckin } from "./TicketCheckin";
+import { Badge } from "@/components/ui/badge";
 
 const TicketDetail = async ({
   params,
@@ -30,11 +31,17 @@ const TicketDetail = async ({
     <div>
       <DownShare booking={booking} movie={movie} />
 
-      {isUsed && (
-        <p className="mt-4 text-center text-red-500">
-          This ticket has already been used.
-        </p>
-      )}
+        <div className="flex justify-center mt-4">
+        <Badge
+          className={
+            isUsed
+              ? "bg-red-500/10 text-red-500"
+              : "bg-green-500/10 text-green-500"
+          }
+        >
+          {isUsed ? "Used ticket" : "Valid ticket"}
+        </Badge>
+      </div>
 
       {qr && !isUsed && (
         <TicketCheckin bookingId={id} />
